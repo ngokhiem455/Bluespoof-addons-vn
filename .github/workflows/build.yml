@@ -1,0 +1,31 @@
+name: Build BlueSpoofVNLife Jar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Unzip source code
+        run: unzip -o BlueSpoof-VN-FakePlayer-System.zip
+
+      - name: Build with Maven
+        working-directory: BlueSpoofVNLife-Addon
+        run: mvn clean package
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlueSpoofVNLife-Addon-Jar
+          path: BlueSpoofVNLife-Addon/target/*.jar
